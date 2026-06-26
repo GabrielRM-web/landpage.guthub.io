@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Varanda — Cozinha Brasileira Contemporânea</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --cream: #faf6ef;
+        --brown: #2c1a0e;
+        --terracotta: #c4622d;
+        --sage: #7a8c6e;
+        --gold: #d4a84b;
+        --muted: #7a6a5a;
+        --border: #e8e0d5;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--brown);
+        line-height: 1.65;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 6vw;
+        background: rgba(250, 246, 239, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        letter-spacing: 0.02em;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2.5rem;
+      }
+      nav ul a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      nav ul a:hover {
+        color: var(--brown);
+      }
+      .reserve-btn {
+        background: var(--terracotta);
+        color: #fff;
+        padding: 0.6rem 1.5rem;
+        border-radius: 6px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .reserve-btn:hover {
+        background: #a84f24;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 5rem;
+      }
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5rem 5rem 5rem 6vw;
+      }
+      .eyebrow {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--terracotta);
+        margin-bottom: 1.5rem;
+      }
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin-bottom: 1.5rem;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--terracotta);
+      }
+      .hero-desc {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 38ch;
+        margin-bottom: 2.5rem;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn-t {
+        background: var(--terracotta);
+        color: #fff;
+        padding: 0.85rem 2rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .btn-t:hover {
+        background: #a84f24;
+      }
+      .btn-outline {
+        color: var(--brown);
+        font-weight: 500;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border-bottom: 1.5px solid var(--brown);
+        padding-bottom: 2px;
+      }
+      .hero-right {
+        background: var(--brown);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+      }
+      .hero-plate {
+        font-size: 14rem;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.12;
+        user-select: none;
+        pointer-events: none;
+      }
+      .hero-info {
+        background: var(--cream);
+        margin: 2rem;
+        border-radius: 12px;
+        padding: 1.5rem;
+        position: relative;
+        z-index: 1;
+        border-left: 4px solid var(--terracotta);
+      }
+      .hero-info p {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+      .hero-info strong {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+      }
+
+      /* ABOUT */
+      .about {
+        padding: 7rem 6vw;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .about-text .section-tag {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 1rem;
+      }
+      .about-text h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+      }
+      .about-text p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+        font-size: 0.97rem;
+      }
+      .about-visual {
+        background: var(--brown);
+        border-radius: 16px;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .about-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(196, 98, 45, 0.3),
+          transparent
+        );
+      }
+
+      /* MENU */
+      .menu {
+        padding: 6rem 6vw;
+        background: var(--brown);
+        color: var(--cream);
+      }
+      .menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 3rem;
+      }
+      .menu-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+      }
+      .menu-header a {
+        color: var(--gold);
+        font-size: 0.9rem;
+        text-decoration: none;
+        border-bottom: 1px solid var(--gold);
+      }
+      .menu-tabs {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .tab {
+        padding: 0.5rem 1.25rem;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.6);
+        background: transparent;
+      }
+      .tab.active {
+        background: var(--terracotta);
+        color: #fff;
+        border-color: var(--terracotta);
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      .dish {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 1.75rem;
+        transition: background 0.2s;
+      }
+      .dish:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .dish-emoji {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .dish h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+      .dish p {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.88rem;
+        margin-bottom: 1rem;
+      }
+      .dish-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .price {
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 1.05rem;
+      }
+      .badge {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+      }
+      .badge-chef {
+        background: rgba(196, 98, 45, 0.35);
+        color: #f4a06b;
+      }
+      .badge-veg {
+        background: rgba(122, 140, 110, 0.35);
+        color: #a8c49a;
+      }
+
+      /* CONTACT */
+      .contact {
+        padding: 6rem 6vw;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .contact-info h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        margin-bottom: 1.5rem;
+      }
+      .contact-info p {
+        color: var(--muted);
+        margin-bottom: 2rem;
+      }
+      .info-item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        align-items: flex-start;
+      }
+      .info-icon {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .info-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.2rem;
+      }
+      .info-value {
+        font-size: 0.97rem;
+      }
+      .contact-form {
+        background: #fff;
+        border-radius: 16px;
+        padding: 2.5rem;
+        border: 1px solid var(--border);
+      }
+      .contact-form h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        margin-bottom: 1.75rem;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 1rem;
+      }
+      label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      input,
+      select,
+      textarea {
+        padding: 0.75rem 1rem;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        color: var(--brown);
+        background: var(--cream);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--terracotta);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+      .submit-btn {
+        width: 100%;
+        background: var(--terracotta);
+        color: #fff;
+        padding: 0.95rem;
+        border: none;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .submit-btn:hover {
+        background: #a84f24;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--brown);
+        color: rgba(255, 255, 255, 0.5);
+        padding: 2.5rem 6vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      footer .logo {
+        color: var(--cream);
+      }
+      footer p {
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-right {
+          min-height: 300px;
+        }
+        .hero-left {
+          padding: 3rem 5vw;
+        }
+        .about,
+        .contact {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        nav ul {
+          display: none;
+        }
+        .menu-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Varanda</div>
+      <ul>
+        <li><a href="#about">Nossa história</a></li>
+        <li><a href="#menu">Cardápio</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+      <a href="#contact" class="reserve-btn">Reservar mesa</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-left">
+        <p class="eyebrow">Cozinha brasileira contemporânea</p>
+        <h1>Sabor que<br /><em>conta uma história</em></h1>
+        <p class="hero-desc">
+          Ingredientes frescos, receitas que cruzam gerações e um ambiente que
+          faz você querer ficar mais um pouquinho.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-t">Ver cardápio</a>
+          <a href="#contact" class="btn-outline">Fazer reserva →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-plate">🍽</div>
+        <div class="hero-info">
+          <p>Aberto hoje</p>
+          <strong>Ter – Dom, 12h às 23h</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-visual">🌿</div>
+      <div class="about-text">
+        <p class="section-tag">Nossa história</p>
+        <h2>Do quintal para a mesa de todo mundo</h2>
+        <p>
+          A Varanda nasceu em 2018 da vontade de resgatar receitas que estavam
+          sumindo das mesas brasileiras — feitas com ingredientes cultivados de
+          perto e técnicas que levam tempo.
+        </p>
+        <p>
+          Cada prato é uma conversa entre o clássico e o contemporâneo: bases
+          tradicionais, acabamento moderno, sem perder a alma.
+        </p>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="menu-header">
+        <h2>Cardápio</h2>
+        <a href="#">Ver cardápio completo →</a>
+      </div>
+      <div class="menu-tabs">
+        <div class="tab active">Pratos principais</div>
+        <div class="tab">Entradas</div>
+        <div class="tab">Sobremesas</div>
+        <div class="tab">Bebidas</div>
+      </div>
+      <div class="menu-grid">
+        <div class="dish">
+          <div class="dish-emoji">🥩</div>
+          <h3>Filé ao molho de jabuticaba</h3>
+          <p>
+            Filé mignon grelhado, molho de jabuticaba artesanal, purê de
+            mandioquinha e farofa crocante.
+          </p>
+          <div class="dish-footer">
+            <span class="price">R$ 89</span>
+            <span class="badge badge-chef">⭐ Chef indica</span>
+          </div>
+        </div>
+        <div class="dish">
+          <div class="dish-emoji">🐟</div>
+          <h3>Moqueca leve de peixe</h3>
+          <p>
+            Tilápia fresca ao leite de coco, pimentões coloridos, coentro e
+            arroz de cuxá.
+          </p>
+          <div class="dish-footer">
+            <span class="price">R$ 72</span>
+            <span class="badge badge-chef">⭐ Chef indica</span>
+          </div>
+        </div>
+        <div class="dish">
+          <div class="dish-emoji">🫘</div>
+          <h3>Feijoada do dia</h3>
+          <p>
+            Feijão preto, carnes selecionadas, couve refogada, laranja e arroz
+            soltinho. Sábado é dia de feijoada.
+          </p>
+          <div class="dish-footer">
+            <span class="price">R$ 65</span>
+            <span class="badge badge-veg">🍃 Clássico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-info">
+        <h2>Venha nos visitar</h2>
+        <p>
+          Reservas garantem sua mesa nos horários de maior movimento. Para
+          grupos acima de 8 pessoas, entre em contato diretamente.
+        </p>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Endereço</div>
+            <div class="info-value">
+              Rua das Flores, 240 — Jardins, São Paulo
+            </div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Funcionamento</div>
+            <div class="info-value">Terça a domingo, 12h às 23h</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Telefone / WhatsApp</div>
+            <div class="info-value">(11) 99999-0000</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Reservar uma mesa</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" placeholder="Seu nome" />
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="tel" placeholder="(11) 99999-0000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data</label>
+            <input type="date" />
+          </div>
+          <div class="form-group">
+            <label>Horário</label>
+            <select>
+              <option>12h00</option>
+              <option>13h00</option>
+              <option>19h00</option>
+              <option>20h00</option>
+              <option>21h00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Número de pessoas</label>
+          <select>
+            <option>1 pessoa</option>
+            <option>2 pessoas</option>
+            <option>3–4 pessoas</option>
+            <option>5–8 pessoas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Observações</label>
+          <textarea
+            placeholder="Alguma restrição alimentar ou pedido especial?"
+          ></textarea>
+        </div>
+        <button class="submit-btn">Confirmar reserva</button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="logo">Varanda</div>
+      <p>
+        © 2025 Varanda Restaurante. Projeto de portfólio — Desenvolvido por [Seu
+        Nome]
+      </p>
+    </footer>
+  </body>
+</html>
